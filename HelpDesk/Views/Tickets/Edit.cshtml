@@ -1,0 +1,63 @@
+@model EditTicketViewModel
+@{
+    ViewData["Title"] = "Editar ticket";
+}
+
+<div class="ticket-form-page">
+    <div class="ticket-form-card">
+        <span class="auth-badge">Administración</span>
+        <h1>Editar ticket</h1>
+        <p class="text-muted">Actualiza los datos y la gestión del ticket.</p>
+
+        <form asp-action="Edit" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label"></label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Descripcion" class="form-label"></label>
+                <textarea asp-for="Descripcion" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Prioridad" class="form-label"></label>
+                    <select asp-for="Prioridad" asp-items="Html.GetEnumSelectList<PrioridadTicket>()" class="form-select"></select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AdministradorAsignadoId" class="form-label"></label>
+                    <select asp-for="AdministradorAsignadoId" class="form-select">
+                        <option value="">Sin asignar</option>
+                        @foreach (var administrador in Model.Administradores)
+                        {
+                            <option value="@administrador.Id">@administrador.Email</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FechaCreacion" class="form-label"></label>
+                    <input asp-for="FechaCreacion" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FechaLimite" class="form-label"></label>
+                    <input asp-for="FechaLimite" class="form-control" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="MyTicket" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

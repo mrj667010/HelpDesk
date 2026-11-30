@@ -1,0 +1,34 @@
+@model EditTicketViewModel
+@{
+    ViewData["Title"] = "Detalle del ticket";
+}
+
+<div class="ticket-form-page">
+    <div class="ticket-form-card">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+                <span class="auth-badge">Administración</span>
+                <h1>Detalle del ticket</h1>
+            </div>
+            <span class="priority-badge priority-@Model.Prioridad.ToString().ToLowerInvariant()">@Model.Prioridad</span>
+        </div>
+
+        <dl class="row mt-4 mb-0">
+            <dt class="col-sm-4">Título</dt>
+            <dd class="col-sm-8">@Model.Titulo</dd>
+            <dt class="col-sm-4">Descripción</dt>
+            <dd class="col-sm-8">@Model.Descripcion</dd>
+            <dt class="col-sm-4">Usuario</dt>
+            <dd class="col-sm-8">@Model.UsuarioEmail</dd>
+            <dt class="col-sm-4">Fecha de creación</dt>
+            <dd class="col-sm-8">@Model.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-sm-4">Fecha límite</dt>
+            <dd class="col-sm-8">@(Model.FechaLimite?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "Sin fecha")</dd>
+        </dl>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="MyTicket" class="btn btn-outline-secondary">Volver</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar ticket</a>
+        </div>
+    </div>
+</div>

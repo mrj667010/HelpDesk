@@ -1,0 +1,57 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="auth-page">
+    <div class="auth-intro">
+        <span class="auth-badge">Soporte sencillo y rápido</span>
+        <h1>Tu equipo, siempre conectado.</h1>
+        <p>Gestiona tus solicitudes de soporte desde un único lugar y mantén cada conversación organizada.</p>
+    </div>
+
+    <div class="auth-card">
+        <p class="login-owner">Juan Antonio Estrada Ventura - 22260861</p>
+
+        <div class="auth-card-header">
+            <div class="auth-icon" aria-hidden="true">↗</div>
+            <div>
+                <h2>@ViewData["Title"]</h2>
+                <p>Accede a tu cuenta para continuar.</p>
+            </div>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control form-control-lg" autocomplete="email" placeholder="tu@correo.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label asp-for="Password" class="form-label"></label>
+                    <a asp-action="ForgotPassword" class="small auth-link">¿Olvidaste tu contraseña?</a>
+                </div>
+                <input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password" placeholder="Introduce tu contraseña" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Iniciar sesión</button>
+        </form>
+
+        <div class="auth-card-footer">
+            ¿Todavía no tienes una cuenta?
+            <a asp-action="Register" class="auth-link fw-semibold">Regístrate aquí</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

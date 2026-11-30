@@ -1,0 +1,448 @@
+:root {
+  --helpdesk-primary: #4f46e5;
+  --helpdesk-primary-dark: #3730a3;
+  --helpdesk-ink: #172033;
+  --helpdesk-muted: #64748b;
+  --helpdesk-surface: #ffffff;
+  --helpdesk-background: #f5f7fb;
+}
+
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 8rem);
+  max-width: 1080px;
+  min-height: calc(100vh - 230px);
+  margin: 0 auto;
+}
+
+.auth-intro {
+  max-width: 480px;
+}
+
+.auth-badge {
+  display: inline-block;
+  padding: .45rem .8rem;
+  border: 1px solid #dfe1ff;
+  border-radius: 999px;
+  color: var(--helpdesk-primary-dark);
+  background: #eef0ff;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.auth-intro h1 {
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+.auth-intro p {
+  max-width: 410px;
+  margin: 0;
+  color: var(--helpdesk-muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.auth-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #e6e9f2;
+  border-radius: 22px;
+  background: var(--helpdesk-surface);
+  box-shadow: 0 24px 60px rgba(30, 41, 59, .1);
+}
+
+.auth-card-header {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 2rem;
+}
+
+.auth-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--helpdesk-primary), #7c3aed);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.auth-card h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 750;
+}
+
+.auth-card-header p {
+  margin: .25rem 0 0;
+  color: var(--helpdesk-muted);
+  font-size: .9rem;
+}
+
+.login-owner {
+  margin: -1rem 0 1.5rem;
+  color: var(--helpdesk-primary-dark);
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.auth-card .form-label {
+  margin-bottom: .45rem;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.auth-card .form-control {
+  border-color: #dce1ec;
+  border-radius: 10px;
+}
+
+.admin-ticket-table {
+  overflow: hidden;
+  border: 1px solid #e6e9f2;
+  border-radius: 18px;
+  background: var(--helpdesk-surface);
+  box-shadow: 0 14px 35px rgba(30, 41, 59, .07);
+}
+
+.admin-ticket-table table {
+  min-width: 1050px;
+  margin-bottom: 0;
+}
+
+.admin-ticket-table thead th {
+  padding: 1rem;
+  color: var(--helpdesk-muted);
+  background: #f8f9fc;
+  font-size: .78rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.admin-ticket-table tbody td {
+  padding: 1rem;
+}
+
+.ticket-description {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.priority-baja {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.priority-media {
+  color: #854d0e;
+  background: #fef9c3;
+}
+
+.priority-alta {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.priority-urgente {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.auth-card .form-control::placeholder {
+  color: #a0a9ba;
+}
+
+.auth-link {
+  color: var(--helpdesk-primary);
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: var(--helpdesk-primary-dark);
+  text-decoration: underline;
+}
+
+.auth-card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #edf0f5;
+  color: var(--helpdesk-muted);
+  font-size: .9rem;
+  text-align: center;
+}
+
+.tickets-page,
+.ticket-form-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tickets-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tickets-heading h1,
+.ticket-form-card h1 {
+  margin: 1rem 0 .4rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.ticket-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.ticket-card,
+.empty-state,
+.ticket-form-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #e6e9f2;
+  border-radius: 18px;
+  background: var(--helpdesk-surface);
+  box-shadow: 0 14px 35px rgba(30, 41, 59, .07);
+}
+
+.ticket-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ticket-card time {
+  flex-shrink: 0;
+  color: var(--helpdesk-muted);
+  font-size: .85rem;
+}
+
+.ticket-card p {
+  margin: 1rem 0 0;
+  color: #475569;
+  white-space: pre-line;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.empty-state h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.ticket-form-page {
+  max-width: 700px;
+}
+
+.ticket-form-card .form-label {
+  font-weight: 650;
+}
+
+.ticket-form-card .form-control {
+  border-color: #dce1ec;
+  border-radius: 10px;
+}
+
+.privacy-page {
+  display: grid;
+  min-height: calc(100vh - 230px);
+  place-items: center;
+}
+
+.privacy-card {
+  width: min(100%, 680px);
+  padding: clamp(2rem, 6vw, 4rem);
+  border: 1px solid #e6e9f2;
+  border-radius: 22px;
+  background: var(--helpdesk-surface);
+  box-shadow: 0 24px 60px rgba(30, 41, 59, .1);
+  text-align: center;
+}
+
+.privacy-card h1 {
+  margin: 1.25rem 0 .75rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.privacy-message {
+  margin-bottom: .75rem;
+  color: var(--helpdesk-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+html {
+  font-size: 16px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--helpdesk-ink);
+  background: var(--helpdesk-background);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.site-header {
+  background: linear-gradient(110deg, #312e81, var(--helpdesk-primary));
+  box-shadow: 0 8px 24px rgba(49, 46, 129, .16);
+}
+
+.navbar {
+  min-height: 74px;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--helpdesk-primary-dark);
+  background: #fff;
+  font-weight: 800;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, .82);
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: #fff;
+}
+
+.user-name {
+  font-size: .9rem;
+}
+
+.page-container {
+  min-height: calc(100vh - 146px);
+  padding-top: 2rem;
+}
+
+.site-footer {
+  padding: 1.5rem 0;
+  color: var(--helpdesk-muted);
+  background: var(--helpdesk-surface);
+  border-top: 1px solid #e8ebf2;
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer a {
+  color: var(--helpdesk-primary);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--helpdesk-primary);
+  --bs-btn-border-color: var(--helpdesk-primary);
+  --bs-btn-hover-bg: var(--helpdesk-primary-dark);
+  --bs-btn-hover-border-color: var(--helpdesk-primary-dark);
+  box-shadow: 0 8px 16px rgba(79, 70, 229, .2);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-check-input:focus {
+  border-color: var(--helpdesk-primary);
+  box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .18);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding: .75rem 0 1rem;
+  }
+
+  .page-container {
+    padding-top: 1.25rem;
+  }
+
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+    gap: 2rem;
+  }
+
+  .auth-intro h1 {
+    font-size: 2.65rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .site-footer .container {
+    flex-direction: column;
+  }
+
+  .auth-page {
+    display: block;
+    min-height: auto;
+    padding: 1rem 0 2rem;
+  }
+
+  .auth-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .auth-intro h1 {
+    margin-top: .9rem;
+    font-size: 2.25rem;
+  }
+
+  .tickets-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tickets-heading .btn {
+    width: 100%;
+  }
+
+  .ticket-card time {
+    font-size: .75rem;
+  }
+}
