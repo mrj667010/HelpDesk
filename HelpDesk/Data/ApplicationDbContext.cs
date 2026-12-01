@@ -10,4 +10,13 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 {
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
     public DbSet<Ticket> Tickets { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<ApplicationUser>()
+            .Property(user => user.CreatedAtUtc)
+            .HasDefaultValueSql("SYSUTCDATETIME()");
+    }
 }

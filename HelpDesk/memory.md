@@ -5,14 +5,15 @@
 > Formato de fecha: AAAA-MM-DD.
 
 ## Estado actual
-- Spec activo: 001 - Tickets de soporte (borrador)
-- Última tarea completada: creación de la spec funcional de tickets de soporte
-- Siguiente paso: resolver las preguntas abiertas de `specs/001-tickets-soporte/spec.md` y convertir la spec en plan de implementación.
+- Spec activo: 002 - Estado de cuenta y perfil (borrador)
+- Última tarea completada: creación de la spec funcional de estado de cuenta y perfil
+- Siguiente paso: resolver las preguntas abiertas de `specs/002-estado-cuenta/spec.md` y convertir la spec en plan de implementación.
 
 ## Specs
 | ID | Nombre | Estado | Tareas |
 |----|--------|--------|--------|
 | 001 | Tickets de soporte | borrador | Pendiente de definición |
+| 002 | Estado de cuenta y perfil | borrador | Pendiente de definición |
 
 ## Decisiones
 <!-- Respuestas del usuario a preguntas y elecciones de diseño. Una por entrada. -->
@@ -45,6 +46,8 @@
 - 2026-10-31 · [rules] Versiones → la versión de SQL Server en producción aún no está definida; se usa el nivel de compatibilidad 160 (2022). xUnit v3 (paquete `xunit.v3`), Bootstrap 5.3.x y paquetes de Microsoft en 10.x.
 - 2026-10-31 · [rules] Estilo de C# → nullable activado, advertencias como errores, namespaces de archivo, constructores primarios, clases sealed, métodos de máximo 30 líneas y 4 parámetros, llaves siempre (rules.md §5.4).
 - 2026-10-31 · [spec 001] Primera funcionalidad → Tickets de soporte. Se creó una spec en estado borrador y se dejaron abiertas las decisiones de estados, prioridades, permisos, asignación, concurrencia y notificaciones.
+- 2026-10-31 · [spec 002] Nueva funcionalidad → Estado de cuenta y perfil. El usuario eligió subida de foto al servidor y acceso únicamente al propio perfil; los permisos se mostrarán inicialmente mediante los roles de Identity.
+- 2026-10-31 · [spec 002] Vista de Inicio → mostrar la foto de perfil del usuario autenticado en una tarjeta superior y añadir un botón Sorpresa que abre el vídeo de YouTube configurado en una pestaña nueva.
 
 ## Aprendizajes
 <!-- Cosas descubiertas al implementar que conviene recordar: errores, trucos, limitaciones. -->

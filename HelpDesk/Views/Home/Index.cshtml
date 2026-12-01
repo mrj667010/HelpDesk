@@ -1,8 +1,45 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-page">
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <span class="auth-badge">HelpDesk</span>
+            <h1>Bienvenido a tu espacio de soporte</h1>
+            <p>Gestiona tus tickets y mantén tu información de cuenta siempre a mano.</p>
+            <a asp-controller="Tickets" asp-action="Index" class="btn btn-primary">Ver mis tickets</a>
+        </div>
+
+        <a asp-controller="Account" asp-action="Profile" class="home-profile-card" aria-label="Ver mi cuenta">
+            @if (string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+            {
+                <span class="home-profile-avatar home-profile-avatar-placeholder">@Model.AvatarLetter</span>
+            }
+            else
+            {
+                <img src="@Model.ProfileImagePath" alt="Foto de perfil de @Model.Email" class="home-profile-avatar" />
+            }
+            <span class="home-profile-info">
+                <strong>Mi cuenta</strong>
+                <small>@Model.Email</small>
+            </span>
+            <span class="home-profile-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Model.SurpriseVideoUrl))
+    {
+        <section class="surprise-card">
+            <div>
+                <span class="surprise-kicker">Un pequeño descanso</span>
+                <h2>¿Quieres una sorpresa?</h2>
+                <p>Descubre el vídeo que hemos preparado para ti.</p>
+            </div>
+            <a href="@Model.SurpriseVideoUrl" target="_blank" rel="noopener noreferrer" class="btn surprise-button">
+                Sorpresa <span aria-hidden="true">&#127873;</span>
+            </a>
+        </section>
+    }
 </div>

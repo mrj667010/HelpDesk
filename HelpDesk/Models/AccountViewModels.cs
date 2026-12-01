@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace HelpDesk.Models;
 
@@ -59,4 +60,18 @@ public sealed class ResetPasswordViewModel
     [Compare(nameof(Password))]
     [Display(Name = "Confirmar contraseña")]
     public string ConfirmPassword { get; set; } = string.Empty;
+}
+
+public sealed class AccountProfileViewModel
+{
+    public string Email { get; init; } = string.Empty;
+
+    public DateTimeOffset CreatedAtUtc { get; init; }
+
+    public IReadOnlyCollection<string> Roles { get; init; } = [];
+
+    public string? ProfileImagePath { get; init; }
+
+    [Display(Name = "Foto de perfil")]
+    public IFormFile? ProfileImage { get; set; }
 }

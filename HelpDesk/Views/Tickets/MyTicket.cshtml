@@ -52,7 +52,7 @@
                                     <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-secondary">Detalle</a>
                                     <a asp-action="Edit" asp-route-id="@ticket.Id" class="btn btn-sm btn-primary">Editar</a>
                                     <form asp-action="Delete" asp-route-id="@ticket.Id" method="post" onsubmit="return confirm('¿Eliminar este ticket?');">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Eliminar ticket @ticket.Id">Eliminar</button>
                                     </form>
                                 </div>
                             </td>

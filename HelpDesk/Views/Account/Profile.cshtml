@@ -1,0 +1,79 @@
+@model AccountProfileViewModel
+@{
+    ViewData["Title"] = "Estado de cuenta";
+    var avatarLetter = string.IsNullOrWhiteSpace(Model.Email) ? "U" : Model.Email[..1].ToUpperInvariant();
+}
+
+<div class="profile-page">
+    <div class="profile-heading">
+        <div>
+            <span class="auth-badge">Cuenta personal</span>
+            <h1>Estado de cuenta</h1>
+            <p>Consulta la información de tu cuenta y personaliza tu perfil.</p>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+        <section class="profile-card profile-summary-card">
+            <div class="profile-avatar-wrapper">
+                @if (string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                {
+                    <div class="profile-avatar profile-avatar-placeholder">@avatarLetter</div>
+                }
+                else
+                {
+                    <img src="@Model.ProfileImagePath" alt="Foto de perfil" class="profile-avatar" />
+                }
+            </div>
+            <h2>@Model.Email</h2>
+            <span class="profile-status">Cuenta activa</span>
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-card-header">
+                <div>
+                    <h2>Información de cuenta</h2>
+                    <p>Datos asociados a tu usuario.</p>
+                </div>
+            </div>
+            <dl class="profile-details">
+                <div>
+                    <dt>Tipo de cuenta</dt>
+                    <dd>@(Model.Roles.Count == 0 ? "Sin rol asignado" : string.Join(", ", Model.Roles))</dd>
+                </div>
+                <div>
+                    <dt>Fecha de creación</dt>
+                    <dd>@Model.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+                </div>
+                <div>
+                    <dt>Permisos actuales</dt>
+                    <dd>@(Model.Roles.Count == 0 ? "Sin permisos basados en roles" : string.Join(", ", Model.Roles))</dd>
+                </div>
+            </dl>
+        </section>
+    </div>
+
+    <section class="profile-card profile-upload-card">
+        <div class="profile-card-header">
+            <div>
+                <h2>Foto de perfil</h2>
+                <p>Utiliza una imagen clara para identificar tu cuenta.</p>
+            </div>
+            <span class="profile-file-badge">Máximo 5 MB</span>
+        </div>
+        <form asp-action="Profile" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <label asp-for="ProfileImage" class="form-label">Seleccionar imagen</label>
+            <div class="profile-upload-row">
+                <input asp-for="ProfileImage" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <button type="submit" class="btn btn-primary">Guardar foto</button>
+            </div>
+            <span asp-validation-for="ProfileImage" class="text-danger"></span>
+            <small class="profile-help">Formatos permitidos: JPG, PNG y WebP.</small>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
